@@ -1,3 +1,4 @@
+import { Layout } from '@/components/Layout';
 import { SearchBar } from '@/components/SearchBar';
 import { CategoryCard } from '@/components/CategoryCard';
 import { MajstorCard } from '@/components/MajstorCard';
@@ -11,7 +12,7 @@ const Index = () => {
   const featuredMajstori = mockMajstori.filter(m => m.is_verified).slice(0, 3);
 
   return (
-    <div className="flex flex-col">
+    <Layout>
       {/* Hero Section */}
       <section className="relative bg-hero-gradient text-primary-foreground py-16 md:py-24 overflow-hidden">
         {/* Background decoration */}
@@ -171,7 +172,7 @@ const Index = () => {
           </div>
         </div>
       </section>
-    </div>
+    </Layout>
   );
 };
 
