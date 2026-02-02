@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import Search from "./pages/Search";
@@ -14,24 +14,22 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const router = createBrowserRouter([
-  { path: "/", element: <Index /> },
-  { path: "/pretraga", element: <Search /> },
-  { path: "/majstori/:category", element: <CategoryPage /> },
-  { path: "/majstori/:category/:slug", element: <ProfilePage /> },
-  { path: "/prijava", element: <Auth /> },
-  { path: "/dashboard", element: <Dashboard /> },
-  { path: "/dashboard/*", element: <Dashboard /> },
-  { path: "*", element: <NotFound /> },
-]);
-
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <RouterProvider router={router} />
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/pretraga" element={<Search />} />
+          <Route path="/majstori/:category" element={<CategoryPage />} />
+          <Route path="/majstori/:category/:slug" element={<ProfilePage />} />
+          <Route path="/prijava" element={<Auth />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/dashboard/*" element={<Dashboard />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </TooltipProvider>
     </QueryClientProvider>
   </HelmetProvider>
