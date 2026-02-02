@@ -4,7 +4,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { Layout } from "@/components/Layout";
 import Index from "./pages/Index";
 import Search from "./pages/Search";
 import CategoryPage from "./pages/CategoryPage";
@@ -19,14 +18,12 @@ const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
         <BrowserRouter>
+          <Toaster />
+          <Sonner />
           <Routes>
-            {/* Public Pages with Layout */}
-            <Route element={<Layout />}>
-              <Route path="/" element={<Index />} />
-            </Route>
+            {/* Public Pages */}
+            <Route path="/" element={<Index />} />
             
             {/* Search */}
             <Route path="/pretraga" element={<Search />} />
