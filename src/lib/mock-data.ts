@@ -101,6 +101,22 @@ export const mockMajstori: MajstorProfile[] = [
     rating: 4.9,
     distance_meters: 1800,
   },
+export const mockMajstori: MajstorProfile[] = [
+  // ... tvoji postojeći majstori
+  {
+    id: '7',
+    full_name: 'Petar Brkić',
+    slug: 'petar-brkic-automehanicar-cacak',
+    bio: 'Specijalizovan servis za japanska i nemačka vozila. Kompjuterska dijagnostika, servis kočnica i mali/veliki servis.',
+    phone: '+381 32 333 444',
+    category: 'automehanicar',
+    address: 'Bulevar Oslobodilaca 102',
+    city: 'Čačak',
+    is_verified: true,
+    view_count: 156,
+    rating: 5.0,
+    distance_meters: 900,
+  },
 ];
 
 export const mockServices = [

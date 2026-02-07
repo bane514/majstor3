@@ -11,7 +11,10 @@ export type ServiceCategory =
   | 'selidbe'
   | 'cistenje'
   | 'bastar'
-  | 'ostalo';
+  | 'ostalo'
+  | 'automehanicar';
+  
+   
 
 export interface CategoryInfo {
   id: ServiceCategory;
@@ -34,6 +37,7 @@ export const categories: CategoryInfo[] = [
   { id: 'cistenje', name: 'Čišćenje', icon: '🧹', description: 'Profesionalno čišćenje' },
   { id: 'bastar', name: 'Baštar', icon: '🌿', description: 'Uređenje dvorišta i bašti' },
   { id: 'ostalo', name: 'Ostalo', icon: '🛠️', description: 'Ostale usluge' },
+  { id: 'automehanicar', name: 'Automehaničar', icon: '🚗', description: 'Popravka i servis vozila' }
 ];
 
 export const getCategoryBySlug = (slug: string): CategoryInfo | undefined => {
