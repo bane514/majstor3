@@ -101,9 +101,7 @@ export const mockMajstori: MajstorProfile[] = [
     rating: 4.9,
     distance_meters: 1800,
   },
-];
-export const mockMajstori: MajstorProfile[] = [
-  // ... tvoji postojeći majstori
+
   {
     id: '7',
     full_name: 'Petar Brkić',
