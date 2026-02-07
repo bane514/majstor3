@@ -26,6 +26,7 @@ export interface CategoryInfo {
 export const categories: CategoryInfo[] = [
   { id: 'vodoinstalater', name: 'Vodoinstalater', icon: '🔧', description: 'Popravka i instalacija vodovoda' },
   { id: 'elektricar', name: 'Električar', icon: '⚡', description: 'Električne instalacije i popravke' },
+  { id: 'automehanicar', name: 'Automehaničar', icon: '🚗', description: 'Popravka i servis vozila' },
   { id: 'stolar', name: 'Stolar', icon: '🪚', description: 'Izrada i popravka nameštaja' },
   { id: 'bravar', name: 'Bravar', icon: '🔐', description: 'Brave, kapije i metalne konstrukcije' },
   { id: 'moler', name: 'Moler', icon: '🎨', description: 'Farbanje i dekoracija zidova' },
@@ -36,8 +37,7 @@ export const categories: CategoryInfo[] = [
   { id: 'selidbe', name: 'Selidbe', icon: '📦', description: 'Selidbe i transport' },
   { id: 'cistenje', name: 'Čišćenje', icon: '🧹', description: 'Profesionalno čišćenje' },
   { id: 'bastar', name: 'Baštar', icon: '🌿', description: 'Uređenje dvorišta i bašti' },
-  { id: 'ostalo', name: 'Ostalo', icon: '🛠️', description: 'Ostale usluge' },
-  { id: 'automehanicar', name: 'Automehaničar', icon: '🚗', description: 'Popravka i servis vozila' }
+  { id: 'ostalo', name: 'Ostalo', icon: '🛠️', description: 'Ostale usluge' }
 ];
 
 export const getCategoryBySlug = (slug: string): CategoryInfo | undefined => {

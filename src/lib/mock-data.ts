@@ -101,6 +101,7 @@ export const mockMajstori: MajstorProfile[] = [
     rating: 4.9,
     distance_meters: 1800,
   },
+];
 export const mockMajstori: MajstorProfile[] = [
   // ... tvoji postojeći majstori
   {

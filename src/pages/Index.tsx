@@ -1,21 +1,55 @@
+import { useEffect, useState } from 'react'; // Dodato za fetch podataka
+import { supabase } from "@/integrations/supabase/client"; // Import Supabase klijenta
 import { Layout } from '@/components/Layout';
 import { SearchBar } from '@/components/SearchBar';
 import { CategoryCard } from '@/components/CategoryCard';
 import { MajstorCard } from '@/components/MajstorCard';
 import { categories } from '@/lib/categories';
-import { mockMajstori } from '@/lib/mock-data';
+import { mockMajstori, type MajstorProfile } from '@/lib/mock-data';
 import { ArrowRight, Shield, Zap, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { HeroButton } from '@/components/ui/hero-button';
 
 const Index = () => {
-  const featuredMajstori = mockMajstori.filter(m => m.is_verified).slice(0, 3);
+  // Stanje za majstore iz baze
+  const [majstori, setMajstori] = useState<MajstorProfile[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchMajstori = async () => {
+      try {
+        setIsLoading(true);
+        // Povlačimo verifikovane majstore iz prave baze
+        const { data, error } = await supabase
+          .from('profiles')
+          .select('*')
+          .eq('is_verified', true)
+          .limit(3);
+
+        if (error) throw error;
+
+        // Ako imamo podatke u bazi, koristimo njih, inače ostajemo na mock podacima
+        if (data && data.length > 0) {
+          setMajstori(data as MajstorProfile[]);
+        } else {
+          setMajstori(mockMajstori.filter(m => m.is_verified).slice(0, 3));
+        }
+      } catch (err) {
+        console.error("Greška pri učitavanju majstora:", err);
+        // U slučaju greške, prikaži mock podatke da sajt ne bude prazan
+        setMajstori(mockMajstori.filter(m => m.is_verified).slice(0, 3));
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchMajstori();
+  }, []);
 
   return (
     <Layout>
       {/* Hero Section */}
       <section className="relative bg-hero-gradient text-primary-foreground py-16 md:py-24 overflow-hidden">
-        {/* Background decoration */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
           <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-primary-foreground/5 rounded-full blur-3xl" />
@@ -36,7 +70,6 @@ const Index = () => {
             <SearchBar />
           </div>
 
-          {/* Stats */}
           <div className="flex flex-wrap justify-center gap-8 mt-12 animate-fade-in" style={{ animationDelay: '0.3s' }}>
             <div className="text-center">
               <p className="text-3xl font-bold text-accent">5,000+</p>
@@ -63,32 +96,26 @@ const Index = () => {
                 <MapPin className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1 text-foreground">Blizu vas</h3>
-                <p className="text-sm text-muted-foreground">
-                  Pronađite majstore u vašem kraju pomoću geolokacije.
-                </p>
+                <h3 className="font-semibold text-foreground mb-1">Pronađite blizu vas</h3>
+                <p className="text-sm text-muted-foreground">Majstori sortirani po blizini i oceni</p>
               </div>
             </div>
             <div className="flex items-start gap-4 p-6 rounded-xl bg-card border border-border">
-              <div className="p-3 rounded-lg bg-success/10 text-success">
+              <div className="p-3 rounded-lg bg-primary/10 text-primary">
                 <Shield className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1 text-foreground">Provereni profili</h3>
-                <p className="text-sm text-muted-foreground">
-                  Verifikovani majstori sa ocenama i recenzijama.
-                </p>
+                <h3 className="font-semibold text-foreground mb-1">Verifikovani majstori</h3>
+                <p className="text-sm text-muted-foreground">Svi profili su provereni i pouzdani</p>
               </div>
             </div>
             <div className="flex items-start gap-4 p-6 rounded-xl bg-card border border-border">
-              <div className="p-3 rounded-lg bg-accent/10 text-accent">
+              <div className="p-3 rounded-lg bg-primary/10 text-primary">
                 <Zap className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-semibold mb-1 text-foreground">Brz kontakt</h3>
-                <p className="text-sm text-muted-foreground">
-                  Pozovite majstora direktno jednim klikom.
-                </p>
+                <h3 className="font-semibold text-foreground mb-1">Brz kontakt</h3>
+                <p className="text-sm text-muted-foreground">Direktno pozovite ili pošalji poruku</p>
               </div>
             </div>
           </div>
@@ -96,80 +123,81 @@ const Index = () => {
       </section>
 
       {/* Categories */}
-      <section className="py-12 bg-secondary/30">
+      <section className="py-16 bg-background border-t border-border">
         <div className="container">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
-              Kategorije usluga
+          <div className="mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-3 text-foreground">
+              Pretražite po kategoriji
             </h2>
-            <Link
-              to="/pretraga"
-              className="text-sm font-medium text-primary hover:text-primary/80 inline-flex items-center gap-1 transition-colors"
-            >
-              Sve kategorije
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <p className="text-lg text-muted-foreground">
+              Odaberite tip usluge koji vam je potreban
+            </p>
           </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-3 md:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {categories.map((category, index) => (
               <CategoryCard
                 key={category.id}
                 category={category}
                 className="animate-fade-in"
-                style={{ animationDelay: `${index * 0.05}s` } as React.CSSProperties}
+                style={{ animationDelay: `${index * 0.05}s` }}
               />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Majstori */}
-      <section className="py-12 bg-background">
+      {/* Featured Majstors */}
+      <section className="py-16 bg-secondary/30">
         <div className="container">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
-              Istaknuti majstori
+          <div className="mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-3 text-foreground">
+              Preporučeni majstori
             </h2>
-            <Link
-              to="/pretraga"
-              className="text-sm font-medium text-primary hover:text-primary/80 inline-flex items-center gap-1 transition-colors"
-            >
-              Vidi sve
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {featuredMajstori.map((majstor, index) => (
-              <MajstorCard
-                key={majstor.id}
-                majstor={majstor}
-                className="animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` } as React.CSSProperties}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-primary text-primary-foreground">
-        <div className="container">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">
-              Vi ste majstor? Pridružite nam se!
-            </h2>
-            <p className="text-primary-foreground/80 mb-8">
-              Povećajte svoju vidljivost i dobijte više klijenata. Registracija je besplatna.
+            <p className="text-lg text-muted-foreground">
+              Najpopularnije i najbolje ocenjeni majstori
             </p>
-            <HeroButton variant="accent" size="lg" asChild>
-              <Link to="/prijava">
-                Registrujte se besplatno
+          </div>
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="h-48 bg-skeleton rounded-lg animate-pulse" />
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {majstori.map((majstor, index) => (
+                <MajstorCard
+                  key={majstor.id}
+                  majstor={majstor}
+                  className="animate-fade-in"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                />
+              ))}
+            </div>
+          )}
+          <div className="flex justify-center mt-10">
+            <HeroButton asChild>
+              <Link to="/pretraga" className="inline-flex items-center gap-2">
+                Pronađi više majstora
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </HeroButton>
           </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 bg-hero-gradient text-primary-foreground">
+        <div className="container text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
+            Jeste li majstor?
+          </h2>
+          <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
+            Proširite vašu klijentelu i povećajte vidljivost na Majstor na Klik
+          </p>
+          <HeroButton variant="secondary" asChild>
+            <Link to="/prijava">Otvorite profil kao majstor</Link>
+          </HeroButton>
         </div>
       </section>
     </Layout>
